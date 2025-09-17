@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan Results{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="text-center mb-4">
+        <h2 class="h4 mb-1">SCAN RESULTS FOR:</h2>
+        <p class="h3 text-primary" style="word-wrap: break-word;">{{ email }}</p>
+    </div>
+    
+    <div class="result-card result-card-summary p-4 mb-4">
+        <h3 class="h6 fw-bold mb-2"><i class="fas fa-bullseye me-2"></i>Services Identified</h3>
+        <p class="mb-0 small">
+            Accounts potentially found on: 
+            <strong class="text-white">{{ results.found_on|join(', ') if results.found_on else 'None' }}</strong>
+        </p>
+    </div>
+
+    <h3 class="h5 mb-3 mt-4">BREACH EXPOSURE ASSESSMENT</h3>
+    
+    {% if results.breaches %}
+        {% for breach in results.breaches %}
+            <div class="result-card p-4 {{ 'result-card-danger' if breach.details.risk_level == 'High' else 'result-card-warning' }}">
+                <h4 class="h6 fw-bold mb-1"><i class="fas fa-exclamation-triangle me-2"></i>{{ breach.site | upper }} BREACH ALERT</h4>
+                <p class="small mb-1">{{ breach.details.description }}</p>
+                <p class="mb-0 text-muted small"><strong>Breach Date:</strong> {{ breach.details.breach_date }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="result-card result-card-success p-4">
+            <h4 class="h6 fw-bold mb-1"><i class="fas fa-shield-alt me-2"></i>STATUS: SECURE</h4>
+            <p class="mb-0 small">No breach history found for the associated accounts in our database.</p>
+        </div>
+    {% endif %}
+
+    <div class="mt-4 text-center">
+        <a href="/" class="btn btn-outline-secondary btn-sm"><i class="fas fa-redo me-2"></i>Perform Another Scan</a>
+    </div>
+</div>
+{% endblock %}
